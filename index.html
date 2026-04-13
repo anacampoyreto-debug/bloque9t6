@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit 6 · Block 9 · Speaking Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:linear-gradient(135deg,#2f0f46,#6d28d9,#ec4899);color:#222}
+.wrap{max-width:1100px;margin:auto}
+.card{background:white;padding:20px;border-radius:18px;margin-bottom:15px}
+h2{color:#7c3aed}
+.eng{font-weight:bold;font-size:20px}
+.pron{font-style:italic;color:#666}
+.es{color:#444;margin-bottom:10px}
+button{margin-top:8px;padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+.speak{background:#7c3aed;color:white}
+.slow{background:#2563eb;color:white}
+.input{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card">
+<h2>🎤 BLOCK 9 · SPEAKING FINAL</h2>
+<p>Este es tu monólogo final. Aquí se ve tu nivel real.</p>
+</div>
+
+<!-- MODEL -->
+
+<div class="card">
+<h2>1) Model</h2>
+
+<div class="eng">I like shopping because it helps me relax.</div>
+<div class="pron">ai laik SHO-ping bi-KOZ it jelps mi ri-LAKS</div>
+<div class="es">Me gusta comprar porque me relaja.</div>
+<button class="speak" onclick="speak(full)">🔊 FULL</button>
+<button class="slow" onclick="speakSlow(full)">🐢 SLOW</button>
+
+<hr>
+
+<div class="eng">I usually buy clothes and presents for my family.</div>
+<div class="pron">ai YU-su-a-li bai clouz and PRE-sents for mai FA-mi-li</div>
+<div class="es">Normalmente compro ropa y regalos para mi familia.</div>
+
+<div class="eng">I prefer shopping in small shops because they are quieter.</div>
+<div class="pron">ai pre-FER SHO-ping in smol shops bi-KOZ dei ar KUAI-er</div>
+<div class="es">Prefiero comprar en tiendas pequeñas porque son más tranquilas.</div>
+
+<div class="eng">Last week, I bought a jacket because it was on sale.</div>
+<div class="pron">last wiik ai bot a YA-ket bi-KOZ it uoz on SEIL</div>
+<div class="es">La semana pasada compré una chaqueta porque estaba rebajada.</div>
+
+<div class="eng">In my opinion, shopping is good, but we must control it.</div>
+<div class="pron">in mai o-PI-ni-on SHO-ping iz gud bat wi mast kon-TROL it</div>
+<div class="es">En mi opinión, comprar está bien, pero debemos controlarlo.</div>
+
+</div>
+
+<!-- PRACTICE -->
+
+<div class="card">
+<h2>2) Practice line by line</h2>
+
+<button class="speak" onclick="speak('I like shopping because it helps me relax')">🔊</button>
+<button class="slow" onclick="speakSlow('I like shopping because it helps me relax')">🐢</button>
+
+<button class="speak" onclick="speak('I usually buy clothes and presents')">🔊</button>
+<button class="slow" onclick="speakSlow('I usually buy clothes and presents')">🐢</button>
+
+<button class="speak" onclick="speak('I prefer small shops because they are quieter')">🔊</button>
+<button class="slow" onclick="speakSlow('I prefer small shops because they are quieter')">🐢</button>
+
+</div>
+
+<!-- BUILD -->
+
+<div class="card">
+<h2>3) Build your version</h2>
+
+<input class="input" id="b1" placeholder="I like shopping because...">
+<button class="speak" onclick="speakFree('b1')">🔊 SPEAK</button>
+<button class="slow" onclick="speakFreeSlow('b1')">🐢 SLOW</button>
+
+<input class="input" id="b2" placeholder="I usually buy...">
+<button class="speak" onclick="speakFree('b2')">🔊 SPEAK</button>
+<button class="slow" onclick="speakFreeSlow('b2')">🐢 SLOW</button>
+
+<input class="input" id="b3" placeholder="Last week I bought...">
+<button class="speak" onclick="speakFree('b3')">🔊 SPEAK</button>
+<button class="slow" onclick="speakFreeSlow('b3')">🐢 SLOW</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="card">
+<h2>🏆 Final performance</h2>
+
+<p>Habla 45-60 segundos sin mirar.</p>
+
+<textarea class="input" id="final"></textarea>
+
+<button onclick="speakFree('final')" class="speak">🔊 SPEAK</button>
+<button onclick="speakFreeSlow('final')" class="slow">🐢 SLOW</button>
+
+</div>
+
+</div>
+
+<script>
+let full="I like shopping because it helps me relax. I usually buy clothes and presents for my family. I prefer shopping in small shops because they are quieter. Last week I bought a jacket because it was on sale. In my opinion shopping is good but we must control it.";
+
+function getVoice(){
+let voices=speechSynthesis.getVoices();
+return voices.find(v=>v.lang.includes("en"))||voices[0];
+}
+
+function speak(text){
+let u=new SpeechSynthesisUtterance(text);
+u.voice=getVoice();
+u.rate=0.9;
+speechSynthesis.speak(u);
+}
+
+function speakSlow(text){
+let u=new SpeechSynthesisUtterance(text);
+u.voice=getVoice();
+u.rate=0.6;
+speechSynthesis.speak(u);
+}
+
+function speakFree(id){
+let t=document.getElementById(id).value;
+if(t) speak(t);
+}
+
+function speakFreeSlow(id){
+let t=document.getElementById(id).value;
+if(t) speakSlow(t);
+}
+</script>
+
+</body>
+</html>
